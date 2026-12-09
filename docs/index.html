@@ -298,6 +298,11 @@
       line-height: 1.7;
     }
 
+    .page-footer a {
+      color: var(--text-primary);
+      text-underline-offset: 3px;
+    }
+
     @media (max-width: 860px) {
       .site-nav { top: 12px; right: 12px; }
       .repo-entry { min-height: 36px; padding: 0 14px; font-size: 12px; }
@@ -7569,7 +7574,10 @@
   </section>
   </div>
 
-  <p class="page-footer">Groups replay automatically when scrolled into view.</p>
+  <footer class="page-footer">
+    <p>Groups replay automatically when scrolled into view.</p>
+    <p>Partner community: <a href="https://openstring.fyi/community">OpenString</a></p>
+  </footer>
 
   <script>
     const lastReplay = new WeakMap();
