@@ -213,10 +213,6 @@ git push -u origin main
   The Vibe-Creators group is currently full. Scan the QR code to add me on WeChat, and I can invite you in.
 </p>
 
-## Partner Community
-
-[OpenString](https://openstring.fyi/) makes [Separatit](https://github.com/open-string/Separatit), an open-source app for real-time audio stem separation on macOS and Windows. It splits system audio into vocals, bass, drums, and other instruments on your computer. [Download Separatit](https://openstring.fyi/download).
-
 ## Star History
 
 <p align="center">
@@ -226,3 +222,9 @@ git push -u origin main
   <br>
   <sub>Classic hand-drawn growth curve for Pixel2Motion GitHub stars.</sub>
 </p>
+
+## Partner Community
+
+[OpenString](https://openstring.fyi/) makes [Separatit](https://github.com/open-string/Separatit), an open-source app for real-time audio stem separation on macOS and Windows. It splits system audio into vocals, bass, drums, and other instruments on your computer. [Download Separatit](https://openstring.fyi/download).
+
+[Join the OpenString Community](https://openstring.fyi/community) to connect with musicians and developers on Discord or WeChat.
