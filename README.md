@@ -213,6 +213,10 @@ git push -u origin main
   The Vibe-Creators group is currently full. Scan the QR code to add me on WeChat, and I can invite you in.
 </p>
 
+## Partner Community
+
+[OpenString](https://openstring.fyi/) makes [Separatit](https://github.com/open-string/Separatit), an open-source app for real-time audio stem separation on macOS and Windows. It splits system audio into vocals, bass, drums, and other instruments on your computer. [Download Separatit](https://openstring.fyi/download).
+
 ## Star History
 
 <p align="center">
