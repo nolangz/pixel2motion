@@ -1,0 +1,30 @@
+{
+  "title": "CueRecord",
+  "duration": 3092,
+  "speed": 0.65,
+  "form": "Call and echo. The C springs up and the red dot answers; the letters run up the scale; the same two notes come back, quicker and an octave higher.",
+  "key": "C major",
+  "room": "close",
+  "marks": {"press": 330, "spring": 475, "dot": 850, "pull": 1340, "go": 1510, "stop": 2070, "last": 2352, "settle": 2552},
+  "landing": "settle",
+  "motif": {
+    "idea": "sol-do ... sol-do: cue, and record",
+    "voice": "marimba",
+    "notes": [
+      {"note": "G4", "at": "spring", "level": -4},
+      {"note": "C5", "at": "dot", "level": -3},
+      {"note": "G5", "at": "last", "level": -2},
+      {"note": "C6", "at": "settle"}
+    ],
+    "chord": {"at": "settle", "voice": "marimba", "notes": ["C4", "G4", "E5"], "level": -3}
+  },
+  "sfx": [
+    {"for": "the C stretches up", "whoosh": "swish", "peak": 285, "semis": 2, "level": -12},
+    {"for": "and is pressed flat", "hit": ["wood-low", ["thud", -4]], "at": "press", "level": -5},
+    {"for": "it springs back and shivers", "hit": "wobble", "at": "spring", "length": 330, "level": -10},
+    {"for": "record: the red dot pops in", "hit": ["pop", ["button", -3]], "at": "dot", "note": "C6", "pan": 0.15, "level": -7},
+    {"for": "a breath backwards before the run", "whoosh": "air", "from": 1340, "peak": 1490, "to": 1530, "band": [300, 900], "level": -13},
+    {"for": "the mark slides to the left", "whoosh": ["air", ["paper", -6]], "from": 1520, "peak": 1780, "to": 1990, "band": [400, 1300, 350], "pan": [0.1, -0.6], "level": -8},
+    {"for": "eight letters jump out behind it, one note each", "run": "pizz", "at": 1880, "every": 52, "count": 8, "notes": ["C5", "D5", "E5", "G5", "A5", "C6", "D6", "E6"], "levels": [-4, 0], "pan": [-0.35, 0.6], "length": 90, "level": -7}
+  ]
+}

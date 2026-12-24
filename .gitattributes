@@ -11,3 +11,8 @@
 *.gif binary
 *.jpg binary
 *.jpeg binary
+*.js text eol=lf
+*.wav binary
+*.mp3 binary
+*.mid binary
+*.mp4 binary

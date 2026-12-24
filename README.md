@@ -148,12 +148,28 @@ python3 scripts/probe_motion_continuity.py logo_motion.html \
   --probe "#draw-stroke:stroke-dashoffset,#pen-glint:offset-distance"
 ```
 
+## Sound: SFX and Motif
+
+Ask for sound and the skill scores the finished animation: sound effects that follow the parts on screen, and a motif of two to five notes that can be hummed. Hum a tune into your phone and it becomes a motif too. The page gets an Off / SFX / Motif / Both control and stays silent until someone uses it; stems, a stand-alone motif, MIDI and an MP4 are written as well. All bundled recordings are CC0 ([credits](assets/sounds/CREDITS.md)).
+
+中文：需要声音时，skill 会给做好的动画配上跟随画面的音效（SFX），以及一段 2–5 个音、能哼出来的品牌音（motif）；你也可以直接哼一段让它转成 motif。页面默认静音，可切换 关 / SFX / Motif / 两者；同时输出分轨、独立 motif、MIDI 和 MP4。内置录音全部为 CC0。
+
+```bash
+python3 scripts/measure_motion.py logo_motion.html --out outputs/motion_map.json
+python3 scripts/compose_motif.py sound.json --mood calm --html logo_motion.html
+python3 scripts/render_sound.py sound.json --out outputs/sound --html logo_motion.html
+python3 scripts/add_sound.py logo_motion.html outputs/sound
+```
+
+The sheet format is described in [`references/sound-design.md`](references/sound-design.md).
+
 ## Requirements
 
 - Python 3.10+
 - `Pillow` and `numpy` for image analysis helpers
 - Chrome or Chromium for geometry and HTML rendering
 - Playwright for deterministic frame capture and motion continuity QA
+- `ffmpeg` (optional) for MP4 export, small MP3 audio in the page, and m4a recordings
 
 Recommended local setup:
 

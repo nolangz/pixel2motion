@@ -1,0 +1,29 @@
+{
+  "title": "N",
+  "duration": 2400,
+  "speed": 2.5,
+  "motion": "motion_map.json",
+  "form": "Two bounces and a jump, in under a second. Everything the ribbon does is one upward breath that is cut off just before the green ball snaps on.",
+  "key": "G major",
+  "room": "close",
+  "marks": {"bounce": "#dot-start.land", "again": 480, "coil": 672, "snap": "#dot-end.appear"},
+  "landing": "snap",
+  "motif": {
+    "idea": "sol-mi-DO: down, down, and off: the crouch before the leap, in notes",
+    "voice": "pizz+glock",
+    "notes": [
+      {"note": "D5", "at": "bounce", "level": -3, "pan": -0.4},
+      {"note": "B4", "at": "again", "level": -3, "pan": -0.4},
+      {"note": "G5", "at": "snap", "pan": 0.3}
+    ],
+    "chord": {"at": "snap", "voice": "pizz", "notes": ["G3", "D4"], "level": -6}
+  },
+  "sfx": [
+    {"for": "the ball lands", "hit": "wood-low", "at": "bounce", "note": "G3", "pan": -0.45, "level": -5},
+    {"for": "and lands again, lighter", "hit": "wood", "at": "again", "pan": -0.45, "level": -9},
+    {"for": "the ribbon whips up, down and up into an N", "whoosh": ["air", ["hiss", -5]], "from": 640, "to": 1340, "band": [500, 3800], "level": -5,
+     "follow": {"t": [640, 720, 816, 912, 1008, 1056, 1104, 1200, 1248, 1296, 1344], "x": [0.05, 0.05, 0.07, 0.12, 0.21, 0.3, 0.39, 0.54, 0.65, 0.75, 0.85], "y": [0.77, 0.68, 0.53, 0.35, 0.15, 0.12, 0.17, 0.37, 0.46, 0.36, 0.22]}},
+    {"for": "the green ball snaps onto the tip", "hit": ["pop", ["snap", -3]], "at": "snap", "note": "G5", "pan": 0.5, "level": -5},
+    {"for": "the ribbon quivers", "hit": "wobble", "at": 1430, "semis": 5, "length": 480, "pan": 0.3, "level": -14}
+  ]
+}

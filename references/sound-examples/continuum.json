@@ -1,0 +1,28 @@
+{
+  "title": "Continuum",
+  "duration": 2000,
+  "speed": 0.65,
+  "motion": "motion_map.json",
+  "form": "The tune is the drawing. It leaves the bead, turns, and hangs on the leading note for as long as the pen needs to crawl back; the loop closes and the tune resolves on the same frame.",
+  "key": "Bb major",
+  "room": "hall",
+  "marks": {"bead": "#dot.over", "right": 575, "left": 750, "closed": "#mark.land"},
+  "landing": "closed",
+  "motif": {
+    "idea": "do-mi-ti-do: away from home, around it, and back to the note it started on",
+    "voice": "harp+glass",
+    "notes": [
+      {"note": "Bb4", "at": "bead", "level": -4},
+      {"note": "D5", "at": "right", "level": -4},
+      {"note": "A4", "at": "left", "level": -4},
+      {"note": "Bb4", "at": "closed"}
+    ],
+    "chord": {"at": "closed", "voice": "strings", "notes": ["Bb2", "F3", "D4"], "hold": 1400, "level": -5, "attack": 90}
+  },
+  "sfx": [
+    {"for": "the bead appears", "hit": "drop", "at": 45, "note": "F5", "pan": "#dot", "level": -7},
+    {"for": "the pen draws the loop: loud where it is fast, bright where it is high, panned where it is", "whoosh": ["pencil", ["air", -4]], "from": 350, "to": 1450, "follow": "#pen-glint", "band": [700, 3200], "level": -4},
+    {"for": "the loop closes on the bead", "hit": ["drop", ["ping", -14]], "at": "closed", "note": "Bb5", "pan": "#dot", "level": -8},
+    {"for": "the name is wiped in from left to right", "whoosh": ["air", ["hiss", -6]], "from": 1315, "peak": 1610, "to": 1960, "band": [1200, 3000, 1800], "pan": [-0.5, 0.5], "level": -13}
+  ]
+}
