@@ -24,6 +24,12 @@ Pixel2Motion is an open-source Codex and Claude skill for **logo animation**, **
 
 Recommended review order: the motion gallery below, the commercial preview, the interactive demo, the fitting evidence, and then the implementation workflow.
 
+## Updates
+
+**2026-12-24 · Sound.** Finished animations can now be scored with synced sound effects (SFX) and a motif, a short tune people can hum. Choose from motif ideas played on the real animation, give your own notes, or hum one. [How it works](#sound-sfx-and-motif)
+
+中文：**2026-12-24 · 声音。** 做好的动画现在可以配上跟随画面的音效（SFX）和一段能哼出来的品牌音（motif）。motif 可以在真实动画上试听几个候选再选，也可以自己给音符，或者哼一段。[用法](#sound-sfx-and-motif)
+
 ## Pixel-to-Motion Gallery
 
 Each pairing shows the raster source next to the motion output, rendered from `docs/index.html` at the animation's default speed: Horizon 1900 ms, Continuum 2000 ms, Focus 1700 ms, N 2400 ms, and CueRecord at the page-default 0.65× custom timeline.
