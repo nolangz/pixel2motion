@@ -1,13 +1,13 @@
 # Sound Design: SFX and Motif
 
-How to score a finished logo animation. Read this before writing a sound sheet. Run `python3 scripts/render_sound.py --list` for the sounds and voices.
+For hosts other than Codex. In Codex, follow [the Sound workflow](codex-sound.md) instead. Run `python3 scripts/render_sound.py --list` for the sounds and voices.
 
 ## Two layers
 
 - **Motif**: two to five notes that can be hummed after one hearing. It carries the brand and also works without the picture (`motif.wav`, `motif.mid`).
 - **SFX**: what the parts do on screen. Every entry says what it is `"for"`. An effect that answers nothing on screen goes out.
 
-Everything starts from recordings (`assets/sounds`, all CC0). Whooshes are performed from recorded air, water or pencil; pads are smeared out of played notes. A final low-pass (`soften`, 13.5 kHz) keeps the top end natural.
+The local workflow starts from recordings (`assets/sounds`, all CC0). Whooshes are performed from recorded air, water or pencil; pads are smeared out of played notes. A final low-pass (`soften`, 13.5 kHz) keeps the top end natural.
 
 ## Choose a form for this logo
 

@@ -2,11 +2,12 @@
 """Render a sound sheet and check the result.
 
     python3 scripts/render_sound.py --list                      # what the library offers
+    python3 scripts/render_sound.py sound.json --sound-requests # Codex: print Sound tool arguments before generation
     python3 scripts/render_sound.py sound.json --out outputs/sound
     python3 scripts/render_sound.py sound.json --out outputs/sound --html logo_motion.html   # + sound_strip.png
 
 Writes logo_sound.wav (the mix), logo_sfx.wav and logo_motif.wav (stems that add up to the mix),
-motif.wav and motif.mid (the motif alone, for reuse elsewhere) and sound_report.json. The checks
+motif.wav (if requested), motif.mid (local notes only) and sound_report.json. The checks
 measure the files that were written; they cannot judge taste, so a person still has to listen.
 """
 from __future__ import annotations
@@ -68,6 +69,7 @@ def heard(x: np.ndarray, t: float, dur: float = 0.15) -> float:
 def check(mix: snd.Mix) -> list[dict]:
     """Every row: {"ok": True / False / None, "what", "detail"}. None is information only."""
     rows, sheet = [], mix.sheet
+    recordings = getattr(mix, "recordings", None)
     add = lambda ok, what, detail: rows.append({"ok": None if ok is None else bool(ok), "what": what, "detail": detail})
     s = mix.stats
     want = float(sheet.data.get("loudness", -18))
@@ -111,10 +113,26 @@ def check(mix: snd.Mix) -> list[dict]:
         quick = [b["at"] - a["at"] for a, b in zip(notes, notes[1:]) if b["at"] - a["at"] > 0.03]
         if quick and min(quick) < 0.09:
             add(False, "motif speed", f"two notes are only {min(quick) * 1000:.0f} ms apart: that is heard as a strum, not a tune")
+    elif recordings:
+        from p2m_codex_sound import attack_sample
+        add(None, "Sound recordings", f"{', '.join(recordings)}. Review cue timing and pitch by ear.")
+        for name, info in recordings.items():
+            # Check the actual file boundary before zero padding. A rapid drop
+            # earlier in a recording can simply be a short impact.
+            stem = getattr(mix, name)[:samps(info["end_ms"] / 1000)]
+            tail_db = to_db(np.abs(stem[-samps(0.005):]).max() / np.abs(stem).max())
+            add(tail_db < -30, f"{name} ending", f"last 5 ms peak {tail_db:.1f} dB relative to stem peak")
+            if "target_ms" in info:
+                attack = attack_sample(stem) * 1000 / SR
+                error = attack - info["target_ms"]
+                add(-12 <= error <= 18, f"{name} attack", f"{attack:.1f} ms on the playback clock ({error:+.1f} ms from target)")
+        if len(recordings) == 2:
+            under = snd.loudest(mix.motif) - snd.loudest(mix.sfx)
+            add(0 <= under <= 11, "balance", f"loudest SFX {under:.1f} dB under the loudest motif")
     else:
         add(None, "motif", "none in this sheet")
 
-    if sheet.data.get("landing"):
+    if sheet.data.get("landing") or (recordings and "landing" in sheet.data):
         t = sheet.sec(sheet.data["landing"], "landing")
         p = snd._moving_power(snd._k_weight(mix.full), 0.05)
         top = int(np.argmax(p)) / SR
@@ -128,6 +146,8 @@ def check(mix: snd.Mix) -> list[dict]:
     mono = to_db(np.sqrt(np.mean(mix.full.mean(axis=1) ** 2))) - to_db(np.sqrt(np.mean(mix.full ** 2)))
     add(mono > -4, "mono", f"{mono:+.1f} dB when both channels are summed")
 
+    if recordings:
+        return rows  # Recorded endings were checked above. There is no local event list.
     p = 10 * np.log10(snd._moving_power(mix.full, 0.05)[:: samps(0.01)] + 1e-12)
     last = max([mix.end * 0.5] + [max(c["at"]) if isinstance(c["at"], list) and c["at"] else c["at"] for c in mix.cues if c["at"] not in ([], None)])
     tail = p[min(len(p) - 8, int(last * 100) + 20):]
@@ -256,7 +276,9 @@ def main() -> int:
     ap.add_argument("sheet", type=Path, nargs="?", help="sound sheet (JSON)")
     ap.add_argument("--out", type=Path, default=Path("outputs/sound"), help="folder for the files (default outputs/sound)")
     ap.add_argument("--html", type=Path, help="finished page: also draw sound_strip.png, picture and sound on one time axis")
-    ap.add_argument("--list", action="store_true", help="print the sound library and voices")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--list", action="store_true", help="print the sound library and voices")
+    mode.add_argument("--sound-requests", action="store_true", help="print generate_audio arguments for Codex, without generating or mixing")
     args = ap.parse_args()
     if args.list:
         list_library()
@@ -265,15 +287,28 @@ def main() -> int:
         ap.error("give a sound sheet, or --list")
     try:
         data = json.loads(args.sheet.read_text(encoding="utf-8"))
-        lib = snd.Library(extra=args.sheet.parent)
-        mix = snd.render(data, args.sheet.parent, lib)
-        solo = motif_alone(data, args.sheet.parent, lib) if data.get("motif") else None
-    except (snd.SheetError, json.JSONDecodeError, OSError) as err:
+        if not isinstance(data, dict):
+            raise snd.SheetError("expected a sound sheet object")
+        if args.sound_requests or "codex" in data:
+            from p2m_codex_sound import SoundPlan
+            plan = SoundPlan(data, args.sheet.parent)
+            if args.sound_requests:
+                print(json.dumps(plan.requests(), ensure_ascii=False, indent=2))
+                return 0
+            mix = plan.render(args.out)
+            solo = None
+        else:
+            lib = snd.Library(extra=args.sheet.parent)
+            mix = snd.render(data, args.sheet.parent, lib)
+            solo = motif_alone(data, args.sheet.parent, lib) if data.get("motif") else None
+    except (TypeError, ValueError, OSError) as err:
         print(f"{args.sheet}: {err}", file=sys.stderr)
         return 2
     files = {"logo_sound.wav": mix.full, "logo_sfx.wav": mix.sfx, "logo_motif.wav": mix.motif}
     if solo:
         files["motif.wav"] = solo.motif
+    elif "codex" in data and "motif" in mix.recordings:
+        files["motif.wav"] = mix.motif
     for name, x in files.items():
         snd.write_wav(args.out / name, x)
     if solo:
@@ -289,6 +324,8 @@ def main() -> int:
               "marks_ms": mix.sheet.marks, "stats": mix.stats, "checks": rows,
               "cues": [{**c, "at": [round(t, 4) for t in c["at"]] if isinstance(c["at"], list) else round(c["at"], 4),
                         **({"note": mix.sheet.name(c["note"])} if "note" in c else {"start": round(c["start"], 3), "end": round(c["end"], 3)})} for c in mix.cues]}
+    if "codex" in data:
+        report.update(provider="codex-sound", recordings=mix.recordings)
     (args.out / "sound_report.json").write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
     if args.html:
         strip(mix, args.html, args.out / "sound_strip.png")

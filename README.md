@@ -26,9 +26,9 @@ Recommended review order: the motion gallery below, the commercial preview, the 
 
 ## Updates
 
-**2026-12-24 · Sound.** Finished animations can now be scored with synced sound effects (SFX) and a motif, a short tune people can hum. Choose from motif ideas played on the real animation, give your own notes, or hum one. [How it works](#sound-sfx-and-motif)
+**2026-12-24 · Sound.** Finished animations can now be scored with synced sound effects (SFX) and a motif, a short tune people can hum. Codex uses the Sound plugin. Claude and other hosts keep the local sample workflow. [How it works](#sound-sfx-and-motif)
 
-中文：**2026-12-24 · 声音。** 做好的动画现在可以配上跟随画面的音效（SFX）和一段能哼出来的品牌音（motif）。motif 可以在真实动画上试听几个候选再选，也可以自己给音符，或者哼一段。[用法](#sound-sfx-and-motif)
+中文：**2026-12-24 · 声音。** 做好的动画现在可以配上跟随画面的音效（SFX）和一段能哼出来的品牌音（motif）。Codex 调用 Sound 插件，Claude 等其他环境继续使用本地采样库。[用法](#sound-sfx-and-motif)
 
 ## Pixel-to-Motion Gallery
 
@@ -156,18 +156,28 @@ python3 scripts/probe_motion_continuity.py logo_motion.html \
 
 ## Sound: SFX and Motif
 
-Ask for sound and the skill scores the finished animation: sound effects that follow the parts on screen, and a motif of two to five notes that can be hummed. Hum a tune into your phone and it becomes a motif too. The page gets an Off / SFX / Motif / Both control and stays silent until someone uses it; stems, a stand-alone motif, MIDI and an MP4 are written as well. All bundled recordings are CC0 ([credits](assets/sounds/CREDITS.md)).
+Ask for effects, a brand motif or both. Pixel2Motion measures the animation and uses the current host automatically. The HTML starts muted and lets listeners switch tracks. The same mix goes into the MP4.
 
-中文：需要声音时，skill 会给做好的动画配上跟随画面的音效（SFX），以及一段 2–5 个音、能哼出来的品牌音（motif）；你也可以直接哼一段让它转成 motif。页面默认静音，可切换 关 / SFX / Motif / 两者；同时输出分轨、独立 motif、MIDI 和 MP4。内置录音全部为 CC0。
+- **Codex** calls the [Sound plugin](references/codex-sound.md) for each requested layer and mixes the returned WAVs. If Sound is missing, add it in Codex. Generated motifs are recordings and have no MIDI score.
+- **Claude and other hosts** use the existing [local workflow](references/sound-design.md) with [bundled CC0 recordings](assets/sounds/CREDITS.md). Audition motif ideas against the animation, supply notes or hum a tune. Locally scored motifs include MIDI.
+
+中文：可以只要音效、只要品牌音，或两者都要。Codex 会调用 Sound 插件分轨生成 WAV，再按动画时间混音。若未安装，请在 Codex 添加 Sound。Claude 等其他环境仍用本地采样库，支持试听候选、输入音符或哼唱，也保留 MIDI 导出。HTML 默认静音，开启后可切换分轨，MP4 使用同一份混音。
 
 ```bash
 python3 scripts/measure_motion.py logo_motion.html --out outputs/motion_map.json
+
+# Codex only — prepare tool arguments from a Codex sheet, then let Codex call Sound and save the WAVs
+python3 scripts/render_sound.py sound.json --sound-requests
+
+# Other hosts only — use the local sheet and choose a motif as before
 python3 scripts/compose_motif.py sound.json --mood calm --html logo_motion.html
+python3 scripts/compose_motif.py sound.json --use C  # replace C with your choice
+
+# Both routes
 python3 scripts/render_sound.py sound.json --out outputs/sound --html logo_motion.html
 python3 scripts/add_sound.py logo_motion.html outputs/sound
+python3 scripts/export_video.py logo_motion.html --sound outputs/sound --out outputs/logo_motion.mp4
 ```
-
-The sheet format is described in [`references/sound-design.md`](references/sound-design.md).
 
 ## Requirements
 
